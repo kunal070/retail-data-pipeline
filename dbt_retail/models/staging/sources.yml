@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw_pos
+    database: RETAIL_RAW
+    schema: POS
+    tables:
+      - name: TRANSACTIONS_RAW
+        description: "Raw POS transaction JSON from API"
+
+  - name: raw_inventory
+    database: RETAIL_RAW
+    schema: INVENTORY
+    tables:
+      - name: SNAPSHOTS_RAW
+        description: "Raw daily inventory snapshots from API"
+
+  - name: raw_orders
+    database: RETAIL_RAW
+    schema: ORDERS
+    tables:
+      - name: ONLINE_ORDERS_RAW
+        description: "Raw online order JSON from API"
+
+  - name: raw_returns
+    database: RETAIL_RAW
+    schema: RETURNS
+    tables:
+      - name: RETURNS_RAW
+        description: "Raw product returns from API"

@@ -1,0 +1,31 @@
+name: 'retail_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'retail'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retail_pipeline:
+    staging:
+      +schema: CLEANED
+      +database: RETAIL_STAGING
+      +materialized: view
+    intermediate:
+      +schema: CLEANED
+      +database: RETAIL_STAGING
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +database: RETAIL_ANALYTICS
+      +materialized: table

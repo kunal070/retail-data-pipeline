@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_pos_transactions
+    description: "Cleaned POS transactions — flattened, deduped, negative qty filtered"
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+      - name: sku
+        tests:
+          - not_null
+      - name: quantity
+        description: "Always > 0 (negatives filtered)"
+        tests:
+          - not_null
+      - name: customer_id
+        description: "ANONYMOUS if original was NULL"
+        tests:
+          - not_null
+      - name: store_id
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - accepted_values:
+              values: ['credit_card', 'debit_card', 'cash', 'mobile_pay']
+
+  - name: stg_inventory
+    description: "Daily inventory snapshots with data quality flag for negative values"
+    columns:
+      - name: snapshot_id
+        tests:
+          - not_null
+      - name: sku
+        tests:
+          - not_null
+      - name: warehouse_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['WH-EAST-01', 'WH-WEST-01', 'WH-CENTRAL-01']
+
+  - name: stg_online_orders
+    description: "Cleaned online orders — flattened items, deduped"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: sku
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'shipped', 'delivered', 'cancelled']
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: stg_returns
+    description: "Product returns with free-text reasons (category NULL until AI classifies)"
+    columns:
+      - name: return_id
+        tests:
+          - unique
+          - not_null
+      - name: original_order_id
+        tests:
+          - not_null
+      - name: return_reason_text
+        tests:
+          - not_null

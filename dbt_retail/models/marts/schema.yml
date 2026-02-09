@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: int_unified_sales
+    description: "POS + Online orders merged into common schema"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['pos', 'online']
+
+  - name: dim_date
+    description: "Date dimension covering 2024-2025"
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "One row per SKU with latest name and price stats"
+    columns:
+      - name: sku
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_store
+    description: "Store dimension — 5 physical + 1 online"
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension with lifetime metrics and segments"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              values: ['Gold', 'Silver', 'Bronze']
+
+  - name: fact_sales
+    description: "Grain: one row per order line item"
+    columns:
+      - name: sales_key
+        tests:
+          - unique
+          - not_null
+      - name: sku
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: sku
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: store_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_store')
+              field: store_id
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+
+  - name: fact_returns_classified
+    description: "Returns with AI classification (category NULL until enrichment)"
+    columns:
+      - name: return_id
+        tests:
+          - unique
+          - not_null

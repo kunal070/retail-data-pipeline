@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn==0.30.0
+faker==28.0.0
+pydantic==2.9.0
+python-dotenv==1.0.1
+httpx==0.27.0
+requests>=2.31.0
+snowflake-connector-python>=3.6.0
+python-dotenv>=1.0.0
